@@ -1,4 +1,15 @@
 #!/bin/bash
 set -e
-sudo yum install -y httpd || sudo apt-get update && sudo apt-get install -y apache2
-sudo systemctl enable httpd || sudo systemctl enable apache2
+
+# Installer Apache selon OS
+if [ -f /etc/os-release ]; then
+    . /etc/os-release
+    if [[ "$ID" == "amzn" ]]; then
+        yum install -y httpd
+        systemctl enable httpd
+    elif [[ "$ID" == "ubuntu" ]]; then
+        apt-get update -y
+        apt-get install -y apache2
+        systemctl enable apache2
+    fi
+fi
